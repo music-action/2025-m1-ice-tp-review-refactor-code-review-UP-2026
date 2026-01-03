@@ -1,15 +1,11 @@
 /* eslint-disable */
 
 export class Game {
-  private _lastSymbol = ' ';
+  private readonly emptyPlay = " ";
+  
+  private _lastSymbol = this.emptyPlay;
   private _board: Board = new Board();
 
-  private readonly playerO = 'O';
-  private readonly emptyPlay = ' ';
-
-  private readonly firstRow = 0;
-  private readonly secondRow = 1;
-  private readonly thirdRow = 2;
   private readonly firstColumn = 0;
   private readonly secondColumn = 1;
   private readonly thirdColumn = 2;
@@ -24,22 +20,23 @@ export class Game {
   }
 
   private validateFirstMove(player: string) {
+    const playerO = "O";
     if (this._lastSymbol == this.emptyPlay) {
-      if (player == this.playerO) {
-        throw new Error('Invalid first player');
+      if (player == playerO) {
+        throw new Error("Invalid first player");
       }
     }
   }
 
   private validatePlayer(player: string) {
     if (player == this._lastSymbol) {
-      throw new Error('Invalid next player');
+      throw new Error("Invalid next player");
     }
   }
 
   private validatePositionIsEmpty(x: number, y: number) {
     if (this._board.TileAt(x, y).Symbol != this.emptyPlay) {
-      throw new Error('Invalid position');
+      throw new Error("Invalid position");
     }
   }
 
@@ -52,71 +49,45 @@ export class Game {
   }
 
   public Winner(): string {
-    if (this.isFirstRowFull() && this.isFirstRowFullWithSameSymbol()) {
-      return this._board.TileAt(this.firstRow, this.firstColumn)!.Symbol;
+    const firstRow = 0;
+    const secondRow = 1;
+    const thirdRow = 2;
+
+    if (this.isRowFull(firstRow) && this.isRowFullWithSameSymbol(firstRow)) {
+      return this._board.TileAt(firstRow, this.firstColumn)!.Symbol;
     }
 
-    if (this.isSecondRowFull() && this.isSecondRowFullWithSameSymbol()) {
-      return this._board.TileAt(this.secondRow, this.firstColumn)!.Symbol;
+    if (this.isRowFull(secondRow) && this.isRowFullWithSameSymbol(secondRow)) {
+      return this._board.TileAt(secondRow, this.firstColumn)!.Symbol;
     }
 
-    if (this.isThirdRowFull() && this.isThirdRowFullWithSameSymbol()) {
-      return this._board.TileAt(this.thirdRow, this.firstColumn)!.Symbol;
+    if (this.isRowFull(thirdRow) && this.isRowFullWithSameSymbol(thirdRow)) {
+      return this._board.TileAt(thirdRow, this.firstColumn)!.Symbol;
     }
 
     return this.emptyPlay;
   }
 
-  private isFirstRowFull() {
+  private isRowFull(row : number) {
     return (
-      this._board.TileAt(this.firstRow, this.firstColumn)!.Symbol != this.emptyPlay &&
-      this._board.TileAt(this.firstRow, this.secondColumn)!.Symbol != this.emptyPlay &&
-      this._board.TileAt(this.firstRow, this.thirdColumn)!.Symbol != this.emptyPlay
+      this._board.TileAt(row, this.firstColumn)!.Symbol !=
+        this.emptyPlay &&
+      this._board.TileAt(row, this.secondColumn)!.Symbol !=
+        this.emptyPlay &&
+      this._board.TileAt(row, this.thirdColumn)!.Symbol !=
+        this.emptyPlay
     );
   }
 
-  private isFirstRowFullWithSameSymbol() {
+  private isRowFullWithSameSymbol(row : number) {
     return (
-      this._board.TileAt(this.firstRow, this.firstColumn)!.Symbol ==
-        this._board.TileAt(this.firstRow, this.secondColumn)!.Symbol &&
-      this._board.TileAt(this.firstRow, this.thirdColumn)!.Symbol ==
-        this._board.TileAt(this.firstRow, this.secondColumn)!.Symbol
+      this._board.TileAt(row, this.firstColumn)!.Symbol ==
+        this._board.TileAt(row, this.secondColumn)!.Symbol &&
+      this._board.TileAt(row, this.thirdColumn)!.Symbol ==
+        this._board.TileAt(row, this.secondColumn)!.Symbol
     );
   }
 
-  private isSecondRowFull() {
-    return (
-      this._board.TileAt(this.secondRow, this.firstColumn)!.Symbol != this.emptyPlay &&
-      this._board.TileAt(this.secondRow, this.secondColumn)!.Symbol != this.emptyPlay &&
-      this._board.TileAt(this.secondRow, this.thirdColumn)!.Symbol != this.emptyPlay
-    );
-  }
-
-  private isSecondRowFullWithSameSymbol() {
-    return (
-      this._board.TileAt(this.secondRow, this.firstColumn)!.Symbol ==
-        this._board.TileAt(this.secondRow, this.secondColumn)!.Symbol &&
-      this._board.TileAt(this.secondRow, this.thirdColumn)!.Symbol ==
-        this._board.TileAt(this.secondRow, this.secondColumn)!.Symbol
-    );
-  }
-
-  private isThirdRowFull() {
-    return (
-      this._board.TileAt(this.thirdRow, this.firstColumn)!.Symbol != this.emptyPlay &&
-      this._board.TileAt(this.thirdRow, this.secondColumn)!.Symbol != this.emptyPlay &&
-      this._board.TileAt(this.thirdRow, this.thirdColumn)!.Symbol != this.emptyPlay
-    );
-  }
-
-  private isThirdRowFullWithSameSymbol() {
-    return (
-      this._board.TileAt(this.thirdRow, this.firstColumn)!.Symbol ==
-        this._board.TileAt(this.thirdRow, this.secondColumn)!.Symbol &&
-      this._board.TileAt(this.thirdRow, this.thirdColumn)!.Symbol ==
-        this._board.TileAt(this.thirdRow, this.secondColumn)!.Symbol
-    );
-  }
 }
 
 interface Tile {
@@ -131,7 +102,7 @@ class Board {
   constructor() {
     for (let i = 0; i < 3; i++) {
       for (let j = 0; j < 3; j++) {
-        const tile: Tile = { X: i, Y: j, Symbol: ' ' };
+        const tile: Tile = { X: i, Y: j, Symbol: " " };
         this._plays.push(tile);
       }
     }
